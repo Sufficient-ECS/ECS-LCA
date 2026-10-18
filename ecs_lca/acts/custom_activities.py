@@ -32,6 +32,8 @@ def input_to_activity(param_name, input_value, db, param_group):
     if "composition" in input_value:
         return composite_activity(param_name, input_value, db, param_group)
     
+    print(f"Treating parameter :{param_name}") # easier for debug when writing activities
+
     param = get_param(param_name, input_value["amount"], db, param_group)
 
     ef_cat = input_value.get("ef_cat", None)
