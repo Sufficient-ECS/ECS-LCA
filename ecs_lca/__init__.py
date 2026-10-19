@@ -58,7 +58,7 @@ def setup_project_ei(project_name, premise_file = []):
     agb.resetParams()
     agb.setForeground(db)
 
-    if ei_acc.use_imec_net_zero:
+    if ei_acc.check_use_imec_net_zero():
         init_imecnz_db(ei_acc)
 
     for path in premise_file:

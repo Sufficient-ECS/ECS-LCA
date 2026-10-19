@@ -203,7 +203,7 @@ def get_used_acts(data):
     ind_type = 2 if data["type"] == "memory" else 1
     acts = get_acts()
     eia = EI_Access()
-    if eia.use_imec_net_zero and data.get("d_tech") in get_imec_node_list(eia):
+    if eia.check_use_imec_net_zero() and data.get("d_tech") in get_imec_node_list(eia):
         act = get_die_act(data.get("d_tech"), data["d_area"], eia)
         return [
             (act, "tot_wafer_per_d"),

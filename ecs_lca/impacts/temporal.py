@@ -19,7 +19,7 @@ def compute_temp_impacts(ref_flow, impacts, year_to_db, methods):
     exchs = {}
 
     year_to_db[db] = "dynamic"
-    if ei_acc.use_imec_net_zero:
+    if ei_acc.check_use_imec_net_zero():
         year_to_db["exchange_mapping_database"] = 'dynamic'
     for meth in methods:
         for act in ref_flow[0]:
