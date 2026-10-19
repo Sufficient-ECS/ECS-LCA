@@ -1,10 +1,11 @@
-from pathlib import Path
 import yaml
+
+from ecs_lca.utils.utils import get_shared_dir
 
 
 class EI_Access:
-    def __init__(self, path=".cache/access.yaml"):
-        access_file = Path(path)
+    def __init__(self, path="access.yaml"):
+        access_file = get_shared_dir() / path
 
         if not access_file.exists():
             logging.warning("Please run manage_database to setup credentials.")

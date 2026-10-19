@@ -2,6 +2,7 @@ import ast
 import logging
 import re
 from functools import cache
+from pathlib import Path
 
 import bw2data as bd
 import lca_algebraic as agb
@@ -12,7 +13,20 @@ from bw_temporalis import (
     easy_datetime_distribution,
     easy_timedelta_distribution,
 )
+from platformdirs import user_data_dir
 
+
+def get_shared_dir() -> Path:
+    """
+    Return the shared data directory owned by the ECS-LCA package.
+
+    The directory is shared across virtual environments for the same user.
+    """
+    shared_dir = Path(user_data_dir("ECS-LCA"))
+
+    shared_dir.mkdir(parents=True, exist_ok=True)
+
+    return shared_dir
 
 def load_tuple_file(filename, sep="|"):
     """

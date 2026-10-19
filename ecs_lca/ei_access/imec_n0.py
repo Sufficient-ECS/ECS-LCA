@@ -1,23 +1,22 @@
-import bw2data as bd
-import bw2io as bi
-from functools import wraps, lru_cache
 import hashlib
 import json
 import logging
-import msal
-from openpyxl import load_workbook
 import os
-import pandas as pd
-from pathlib import Path
 import pickle
-import requests
-import re
-from tempfile import NamedTemporaryFile
 import time
-import yaml
-import lca_algebraic as agb
+from functools import cache, lru_cache, wraps
+from tempfile import NamedTemporaryFile
 
-CACHE_DIR = Path(".cache/")
+import bw2io as bi
+import lca_algebraic as agb
+import msal
+import requests
+import yaml
+
+from ecs_lca.utils.utils import get_shared_dir
+
+CACHE_DIR = get_shared_dir() / ".cache"
+
 _cache = {"key": None, "exp": 0}
 _file = CACHE_DIR / "api_key.yaml"
 
@@ -129,7 +128,7 @@ def get_imec_node_list(eia):
 def get_die_act(technology, area, eia):
     return get_die_act_tech(technology, eia)
 
-@lru_cache(maxsize=None)
+@cache
 def get_die_act_tech(technology, eia):
     response = get_die_data(technology, eia)
 
