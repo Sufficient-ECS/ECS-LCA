@@ -7,6 +7,7 @@ from pathlib import Path
 
 import click
 import lca_algebraic as agb
+import pandas as pd
 from tqdm import tqdm
 
 from ecs_lca import setup_project
@@ -97,30 +98,51 @@ def run_lca(input_files, cdb_path, output_folder, method_file, premise_scenario_
 
         if timex_scenario_file != None:
             scenarios_tuple = load_tuple_file(timex_scenario_file, sep=',')
-            name = (
-                f"ei_{ei_acc.system_model}_{ei_acc.version}_{scenarios_tuple[0][0]}_{scenarios_tuple[0][1]}"
-            )
-            filtered = [
-                db for db in agb.database.list_databases().index
-                if db.startswith(name)
-            ]
-            filtered.sort()
+            seen = set()
 
-            year_to_db = {
-                db : datetime.strptime(re.search(r"_(\d{4})", db).group(1), "%Y")
-                for db in filtered
-            }
+            list_time_data, list_metrics_data = [], []
 
-            make_main_tech(filtered[0])
+            for row in scenarios_tuple:
+                pathway = (row[0], row[1])  # match on pathway
+
+                if pathway in seen:
+                    continue
+
+                seen.add(pathway)
+
+                col1, col2 = pathway
+
+                name = f"ei_{ei_acc.system_model}_{ei_acc.version}_{col1}_{col2}"
+
+                filtered = [
+                    db for db in agb.database.list_databases().index
+                    if db.startswith(name)
+                ]
+                filtered.sort()
+
+                year_to_db = {
+                    db : datetime.strptime(re.search(r"_(\d{4})", db).group(1), "%Y")
+                    for db in filtered
+                }
+
+                make_main_tech(filtered[0])
+
+                time_data, metrics_data = compute_temp_impacts(reference_flow, meth, year_to_db, meth)
+                
+                time_data["scenario"] = name
+                list_time_data.append(time_data)
+
+                metrics_data["scenario"] = name
+                list_metrics_data.append(metrics_data)
+
 
             time_path = os.path.join(output_folder, f"{base_name}_temp_time.csv")
-            metrics_path = os.path.join(output_folder, f"{base_name}_temp_metrics.csv")
-
-            time_data, metrics_data = compute_temp_impacts(reference_flow, meth, year_to_db, meth)
-
+            time_data = pd.concat(list_time_data, ignore_index=True)
             time_data.to_csv(time_path)
             click.echo(f"Saved: {time_path}")
 
+            metrics_path = os.path.join(output_folder, f"{base_name}_temp_metrics.csv")
+            metrics_data = pd.concat(list_metrics_data, ignore_index=True)
             metrics_data.to_csv(metrics_path)
             click.echo(f"Saved: {metrics_path}")
 
