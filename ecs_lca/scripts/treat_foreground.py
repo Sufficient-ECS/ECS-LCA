@@ -9,15 +9,15 @@ import click
 import lca_algebraic as agb
 from tqdm import tqdm
 
-from ecs_lca.scripts.method_selector import MenuApp
-from ecs_lca import DB, setup_project
+from ecs_lca import setup_project
 from ecs_lca.acts.foreground import clean_reference_flow, get_reference_flow
 from ecs_lca.ei_access import EI_Access
 from ecs_lca.impacts.contribution import compute_impacts
 from ecs_lca.impacts.monte_carlo import stoch_impacts
 from ecs_lca.impacts.temporal import compute_temp_impacts
-from ecs_lca.utils.db import make_main_tech
-from ecs_lca.utils.utils import load_tuple_file, set_logging_level, resetParamsGroup
+from ecs_lca.scripts.method_selector import MenuApp
+from ecs_lca.utils.db import get_db_name, make_main_tech
+from ecs_lca.utils.utils import load_tuple_file, resetParamsGroup, set_logging_level
 
 
 @click.command()
@@ -156,7 +156,7 @@ def run_lca(input_files, cdb_path, output_folder, method_file, premise_scenario_
 
             make_main_tech()
         clean_reference_flow(reference_flow)
-        resetParamsGroup(DB, f"fg_{base_name}")
+        resetParamsGroup(get_db_name(), f"fg_{base_name}")
         if existing:
             lock_path.unlink(missing_ok=True)
 

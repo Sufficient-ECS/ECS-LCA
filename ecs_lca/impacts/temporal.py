@@ -1,27 +1,24 @@
-from bw_timex import TimexLCA
-from bw_temporalis import TemporalDistribution
-from datetime import datetime
-import lca_algebraic as agb
-import logging
-import numpy as np
-import pandas as pd
-from bw_timex.utils import plot_characterized_inventory_as_waterfall
 
-from ecs_lca import DB
+import lca_algebraic as agb
+import pandas as pd
+from bw_timex import TimexLCA
+
 from ecs_lca.ei_access import EI_Access
+from ecs_lca.utils.db import get_db_name
 
 
 def compute_temp_impacts(ref_flow, impacts, year_to_db, methods):
     ei_acc = EI_Access()
 
-    agb.freezeParams(DB)
+    db = get_db_name()
+    agb.freezeParams(db)
 
     time_dfs = []
     metrics_dfs = []
 
     exchs = {}
 
-    year_to_db[DB] = "dynamic"
+    year_to_db[db] = "dynamic"
     if ei_acc.use_imec_net_zero:
         year_to_db["exchange_mapping_database"] = 'dynamic'
     for meth in methods:

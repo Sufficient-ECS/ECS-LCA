@@ -1,16 +1,13 @@
-from bw_temporalis import TemporalDistribution
-from datetime import datetime
-import lca_algebraic as agb
 import logging
-import numpy as np
 from pathlib import Path
 
 import lca_algebraic as agb
 import yaml as yml
 
-from ecs_lca import DB
 from ecs_lca.acts.custom_activities import input_to_activity
+from ecs_lca.utils.db import get_db_name
 from ecs_lca.utils.utils import act_name_sanit, parse_time
+
 
 def process_fground(fground, name):
     ret, rep = [], {}
@@ -43,13 +40,15 @@ def process_fground(fground, name):
             td = parse_time(input_value["year"])
 
         try:
-            exchs = dict(input_to_activity(new_activity_name, input_value, DB, f"fg_{name}"))
+            db = get_db_name()
+
+            exchs = dict(input_to_activity(new_activity_name, input_value, db, f"fg_{name}"))
             if td != None:
                 exchs = {
                     k: {"amount": v, "temporal_distribution": td}
                     for k, v in exchs.items()
                 }
-            act = agb.newActivity(DB, 
+            act = agb.newActivity(db, 
                                 new_activity_name,
                                 "unit",
                                 exchanges=exchs,

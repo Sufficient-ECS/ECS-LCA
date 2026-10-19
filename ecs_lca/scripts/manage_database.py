@@ -2,7 +2,6 @@
 
 import os
 
-import bw2data as bd
 import click
 import yaml
 
@@ -34,9 +33,6 @@ def write_config(data):
 
 def reset_brightway_project():
     click.echo("\n🔄 Resetting Brightway project...")
-
-    if "ECS-LCA-1" in bd.projects:
-        bd.projects.delete_project(name='ECS-LCA-1', delete_dir=True)
 
     from ecs_lca import setup_project
     setup_project([], 'ECS-LCA-1')

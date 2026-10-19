@@ -1,25 +1,25 @@
-import bw2data as bd
-import bw2io as bi
+import json
+import logging
 from collections.abc import Iterable
 from functools import cache
-import json
-import lca_algebraic as agb
-import logging
 from pathlib import Path
 
+import bw2data as bd
+import bw2io as bi
+import lca_algebraic as agb
 from premise import NewDatabase
 from premise.utils import eidb_label
 from premise_gwp import add_premise_gwp
 
+from ecs_lca.acts.custom_activities import generate_activities
 from ecs_lca.ei_access import EI_Access
 from ecs_lca.ei_access.setup import setup_ecoinvent_database
-from ecs_lca.acts.custom_activities import generate_activities
+from ecs_lca.utils.db import get_db_name, get_project_name
 from ecs_lca.utils.utils import export_all_db_as_enum, load_tuple_file
 
 agb.Settings.units_enabled = True
 agb.unit_registry.auto_scale = True
 
-DB = "OS_database"
 
 def setup_project(custom_act_path, project_name, premise_file = []):
     """
@@ -32,12 +32,15 @@ def setup_project(custom_act_path, project_name, premise_file = []):
     if not isinstance(premise_file, Iterable) or isinstance(premise_file, (str, bytes)):
         premise_file = [premise_file]
 
-    setup_project_ei(project_name, premise_file)
+    p_name = get_project_name(project_name)
+    setup_project_ei(p_name, premise_file)
 
-    generate_activities(Path(__file__).resolve().parent/"smart_acts/yaml", DB, "bg")
+    db = get_db_name()
+
+    generate_activities(Path(__file__).resolve().parent/"smart_acts/yaml", db, "bg")
 
     for path in custom_act_path:
-        generate_activities(path, DB, "bg")
+        generate_activities(path, db, "bg")
 
     export_all_db_as_enum(Path(__file__).resolve().parent/"../schemas/all_activities_enum.yaml")
 
@@ -49,9 +52,11 @@ def setup_project_ei(project_name, premise_file = []):
     ei_acc = EI_Access()
     setup_ecoinvent_database(ei_acc)
 
-    agb.resetDb(DB)
+    db = get_db_name()
+
+    agb.resetDb(db)
     agb.resetParams()
-    agb.setForeground(DB)
+    agb.setForeground(db)
 
     if ei_acc.use_imec_net_zero:
         init_imecnz_db(ei_acc)

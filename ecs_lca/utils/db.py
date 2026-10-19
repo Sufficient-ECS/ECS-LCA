@@ -1,9 +1,19 @@
-import bw2data as bd
-import lca_algebraic as agb
 import logging
 
-cur_main_tech = None
+import bw2data as bd
+import lca_algebraic as agb
 
+from ecs_lca.ei_access import EI_Access
+
+
+def get_db_name():
+    return "OS_Database"
+
+def get_project_name(project_name):
+    ei_acc = EI_Access()
+    return f"{project_name}_{ei_acc.version}_{ei_acc.system_model}"
+
+cur_main_tech = None
 
 def make_main_tech(db_name=None):
     """

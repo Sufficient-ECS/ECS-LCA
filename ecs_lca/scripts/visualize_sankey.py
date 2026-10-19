@@ -18,7 +18,7 @@ from pandas import DataFrame
 from polyviz.dataframe import find_downstream_emissions
 from polyviz.utils import check_filepath, identify_waste_process
 
-from ecs_lca import DB
+from ecs_lca.utils.db import get_db_name
 from ecs_lca.utils.utils import find_activity
 
 
@@ -490,7 +490,7 @@ class TupleParamType(click.ParamType):
 @click.command()
 @click.option("--act_name", required=True, help="Exact name of the activity")
 @click.option("--act_location", required=False, help="Location of the activity")
-@click.option("--act_db", default=DB, help="Name of the Brightway database")
+@click.option("--act_db", default=get_db_name(), help="Name of the Brightway database")
 @click.option(
     "--method", 
     type=TupleParamType(), 

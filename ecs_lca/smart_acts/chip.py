@@ -6,6 +6,7 @@ import numpy as np
 
 from ecs_lca.ei_access import EI_Access
 from ecs_lca.ei_access.imec_n0 import get_die_act, get_imec_node_list
+from ecs_lca.utils.db import get_db_name
 from ecs_lca.utils.utils import clean_param_name, find_activity
 
 agb.unit_registry.define("Wafer = []")
@@ -189,12 +190,12 @@ relations = {
 
 @lru_cache(maxsize=1)
 def get_acts():
-    from ecs_lca import DB
-    # import can't be moved to the start of the file because of circular import
+    db = get_db_name()
+
     return (
-        find_activity("mod_waf", "GLO", custom_db=DB),
-        find_activity("market_circ_logic_no_waf", "GLO", custom_db=DB),
-        find_activity("market_circ_memory_no_waf", "GLO", custom_db=DB),
+        find_activity("mod_waf", "GLO", custom_db=db),
+        find_activity("market_circ_logic_no_waf", "GLO", custom_db=db),
+        find_activity("market_circ_memory_no_waf", "GLO", custom_db=db),
         find_activity("market group for electricity, medium voltage", "GLO")
     )
     

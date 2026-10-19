@@ -2,6 +2,7 @@ from functools import lru_cache
 
 import lca_algebraic as agb
 
+from ecs_lca.utils.db import get_db_name
 from ecs_lca.utils.utils import find_activity
 
 variables = [
@@ -62,12 +63,12 @@ relations = {
 
 @lru_cache(maxsize=1)
 def get_acts():
-    from ecs_lca import DB
-    # import can't be moved to the start of the file because of circular import
+    db = get_db_name()
+
     return (
         find_activity("market for copper, cathode", "GLO"),
         find_activity("market for gold", "GLO"),
-        find_activity("pcb_no_copper_no_gold", "GLO", custom_db=DB),
+        find_activity("pcb_no_copper_no_gold", "GLO", custom_db=db),
     )
 
 
