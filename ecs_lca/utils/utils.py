@@ -69,7 +69,7 @@ def find_activity(activity_name, location, ref_prod = None, ef_cat = None, custo
                                )
     except Exception as e:
         if str(e).startswith("Several activity found in"):
-            logging.warning("Please add a reference product to eliminate uncertainty")
+            logging.warning("Please add a reference product (ref_prod:) to eliminate uncertainty")
             raise e
         else:
             logging.debug(e)
