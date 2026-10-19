@@ -104,7 +104,7 @@ def add_all_exchanges(all_acts, db, param_group):
 def update_all_exchanges(all_acts, db, param_group):
     for act, update_data in all_acts:
         exchanges = {}
-        to_del_exchage = []
+        to_del_exchange = []
         for key, data in update_data.items():
             param_name = f"{act['name']}_{key}"
             logging.debug(f"Treating {param_name}")
@@ -112,7 +112,10 @@ def update_all_exchanges(all_acts, db, param_group):
             param = get_param(param_name, data["amount"], db, param_group)
 
             if param == 0:
-                to_del_exchage.append(data['ex_name'])
+                if "location" in data:
+                    to_del_exchange.append(f"{data['ex_name']}#{data['location']}")
+                else:
+                    to_del_exchange.append(data['ex_name'])
                 continue
 
             #Need to do the get in case where multiple inputs link to the same activity
@@ -125,7 +128,7 @@ def update_all_exchanges(all_acts, db, param_group):
                 raise ValueError(f"Error occurred while updating exchange for activity {act}: {e}")
 
         act.updateExchanges(exchanges)
-        for ex in to_del_exchage:
+        for ex in to_del_exchange:
             act.deleteExchanges(name=ex)
 
 def generate_activities(path, db, param_group):
