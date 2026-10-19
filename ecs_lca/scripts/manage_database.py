@@ -127,7 +127,7 @@ def main():
     if not existing or change in ["all", "imec"]:
         use_imec_net_zero = click.confirm("Do you want to use imec net zero?")
         data["use_imec_net_zero"] = use_imec_net_zero
-        if click.confirm("Do you want to update credentials?"):
+        if click.confirm("Do you want to update imec credentials?"):
             data["api_id"] = click.prompt("API Client ID (string)")
             data["client_id"] = click.prompt("Client ID (string)")
             data["client_secret"] = click.prompt("Client secret (string)")
