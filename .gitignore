@@ -214,4 +214,7 @@ export/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+.vscode
+
 schemas/all_activities_enum.yaml
