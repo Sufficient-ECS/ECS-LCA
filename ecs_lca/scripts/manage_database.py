@@ -120,8 +120,8 @@ def main():
             model_changed = True
         data["system_model"] = new_model
 
-    if change == "premise" or \
-        ((not existing or change == "all") and click.confirm("Do you have a premise decryption key?")):
+    if ((not existing or change == "all") and click.confirm("Do you have a premise decryption key?")) \
+        or change == "premise":
         data["premise_decryption_key"] = click.prompt("Premise decryption key (string)")
 
     # --- Model ---
