@@ -128,8 +128,12 @@ def update_all_exchanges(all_acts, db, param_group):
                 raise ValueError(f"Error occurred while updating exchange for activity {act}: {e}")
 
         act.updateExchanges(exchanges)
-        for ex in to_del_exchange:
-            act.deleteExchanges(name=ex)
+
+        try:
+            for ex in to_del_exchange:
+                act.deleteExchanges(name=ex)
+        except Exception as e:
+            raise ValueError(f"Error occurred while updating exchange for activity {act}: {e}")
 
 def generate_activities(path, db, param_group):
 
