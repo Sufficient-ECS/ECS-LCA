@@ -65,6 +65,7 @@ def input_to_activity(param_name, input_value, db, param_group):
 def create_custom_activities(activities, db):
     inputs, updates = [],[]
     for activity in activities:
+        logging.debug(f"Activity under test :{activity['id']}")
         if "source_act" in activity:
             to_copy = find_activity(
                 activity["source_act"]["act_name"],
